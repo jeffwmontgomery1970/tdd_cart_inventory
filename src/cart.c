@@ -23,6 +23,14 @@ void cart_add_item(cart_t* cart, double price)
     cart->total += price;
 }
 
+int cart_add_inventory_item(cart_t* cart, inventory_item_t* item, int quantity)
+{
+    (void)cart;
+    (void)item;
+    (void)quantity;
+    return -1;
+}
+
 double cart_get_total(const cart_t* cart)
 {
     if (cart->total > DISCOUNT_THRESHOLD) {
