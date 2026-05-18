@@ -8,20 +8,13 @@ void test_cart_empty_value(void)
     cart_destroy(cart);
 }
 
-void test_cart_value_increases_with_items(void)
-{
-    cart_t* cart = cart_create();
-    cart_add_item(cart, 10.0);
-    cart_add_item(cart, 20.0);
-    TEST_CHECK(cart_get_total(cart) == 30.0);
-    cart_destroy(cart);
-}
-
 void test_cart_discount_above_99_99(void)
 {
     cart_t* cart = cart_create();
-    cart_add_item(cart, 50.0);
-    cart_add_item(cart, 60.0);
+    inventory_item_t item1 = { .price = 50.0, .stock = 10 };
+    inventory_item_t item2 = { .price = 60.0, .stock = 10 };
+    cart_add_inventory_item(cart, &item1, 1);
+    cart_add_inventory_item(cart, &item2, 1);
     double total = cart_get_total(cart);
     TEST_CHECK(total == 99.0);
     cart_destroy(cart);
@@ -57,7 +50,6 @@ void test_stock_decreases_when_added_to_cart(void)
 
 TEST_LIST = {
     {"cart_empty_value", test_cart_empty_value},
-    {"cart_value_increases_with_items", test_cart_value_increases_with_items},
     {"cart_discount_above_99_99", test_cart_discount_above_99_99},
     {"cannot_add_out_of_stock_item", test_cannot_add_out_of_stock_item},
     {"cart_value_with_item_quantity", test_cart_value_with_item_quantity},

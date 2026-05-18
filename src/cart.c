@@ -18,17 +18,14 @@ void cart_destroy(cart_t* cart)
     free(cart);
 }
 
-void cart_add_item(cart_t* cart, double price)
-{
-    cart->total += price;
-}
-
 int cart_add_inventory_item(cart_t* cart, inventory_item_t* item, int quantity)
 {
-    (void)cart;
-    (void)item;
-    (void)quantity;
-    return -1;
+    if (item->stock < quantity) {
+        return -1;
+    }
+    item->stock -= quantity;
+    cart->total += item->price * quantity;
+    return 0;
 }
 
 double cart_get_total(const cart_t* cart)
