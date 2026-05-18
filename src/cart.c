@@ -1,17 +1,16 @@
 #include "cart.h"
 #include <stdlib.h>
 
+#define DISCOUNT_THRESHOLD 99.99
+#define DISCOUNT_RATE      0.9
+
 struct cart {
     double total;
 };
 
 cart_t* cart_create(void)
 {
-    cart_t* cart = malloc(sizeof(cart_t));
-    if (cart) {
-        cart->total = 0.0;
-    }
-    return cart;
+    return calloc(1, sizeof(cart_t));
 }
 
 void cart_destroy(cart_t* cart)
@@ -26,9 +25,8 @@ void cart_add_item(cart_t* cart, double price)
 
 double cart_get_total(const cart_t* cart)
 {
-    double total = cart->total;
-    if (total > 99.99) {
-        total *= 0.9;
+    if (cart->total > DISCOUNT_THRESHOLD) {
+        return cart->total * DISCOUNT_RATE;
     }
-    return total;
+    return cart->total;
 }
