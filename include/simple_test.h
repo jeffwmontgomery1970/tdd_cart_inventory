@@ -2,8 +2,6 @@
 #define SIMPLE_TEST_H
 
 #include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include <cmath>
 #include <string>
 
@@ -80,13 +78,14 @@ inline TestContext& get_test_ctx() {
 #define TEST(name)                                                            \
     void test_##name();                                                       \
     void run_##name() {                                                       \
+        int failed_before = get_test_ctx().failed;                           \
         get_test_ctx().current_test = #name;                                  \
         std::printf("  Running: %s\n", #name);                               \
         test_##name();                                                        \
-        if (get_test_ctx().failed == 0 ||                                    \
-            get_test_ctx().current_test != nullptr)                           \
+        if (get_test_ctx().failed == failed_before) {                        \
             std::printf("  PASS: %s\n", #name);                              \
-        get_test_ctx().passed++;                                              \
+            get_test_ctx().passed++;                                          \
+        }                                                                     \
     }                                                                         \
     void test_##name()
 

@@ -12,15 +12,10 @@ TEST(AddProductIncreasesProductCount) {
     ASSERT_INT_EQ(inv.getProductCount(), 1);
 }
 
-TEST(AddedProductIsInStock) {
+TEST(AddedProductHasCorrectStockAndIsInStock) {
     Inventory inv;
     inv.addProduct("Apple", 1.50, 50);
     ASSERT_BOOL_TRUE(inv.isInStock("Apple"));
-}
-
-TEST(AddedProductHasCorrectStockLevel) {
-    Inventory inv;
-    inv.addProduct("Apple", 1.50, 50);
     ASSERT_INT_EQ(inv.getStock("Apple"), 50);
 }
 
@@ -37,10 +32,10 @@ TEST(RestockIncreasesStockLevel) {
     ASSERT_INT_EQ(inv.getStock("Apple"), 30);
 }
 
-TEST(RestockNonExistentProductReturnsFalse) {
+TEST(MutatingNonExistentProductReturnsFalse) {
     Inventory inv;
-    bool result = inv.restock("Ghost", 10);
-    ASSERT_BOOL_FALSE(result);
+    ASSERT_BOOL_FALSE(inv.restock("Ghost", 10));
+    ASSERT_BOOL_FALSE(inv.destock("Ghost", 5));
 }
 
 TEST(DestockDecreasesStockLevel) {
@@ -99,14 +94,12 @@ int main() {
 
     RUN_TEST(EmptyInventoryHasZeroProducts);
     RUN_TEST(AddProductIncreasesProductCount);
-    RUN_TEST(AddedProductIsInStock);
-    RUN_TEST(AddedProductHasCorrectStockLevel);
+    RUN_TEST(AddedProductHasCorrectStockAndIsInStock);
     RUN_TEST(ProductWithZeroStockIsNotInStock);
     RUN_TEST(RestockIncreasesStockLevel);
-    RUN_TEST(RestockNonExistentProductReturnsFalse);
+    RUN_TEST(MutatingNonExistentProductReturnsFalse);
     RUN_TEST(DestockDecreasesStockLevel);
     RUN_TEST(DestockBeyondAvailableReturnsFalse);
-    RUN_TEST(DestockNonExistentProductReturnsFalse);
     RUN_TEST(RemoveProductDecreasesProductCount);
     RUN_TEST(RemoveNonExistentProductReturnsFalse);
     RUN_TEST(AddSameProductTwiceAccumulatesStock);

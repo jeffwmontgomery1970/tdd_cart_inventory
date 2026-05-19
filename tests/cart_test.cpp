@@ -1,13 +1,9 @@
 #include "simple_test.h"
 #include "cart.hpp"
 
-TEST(EmptyCartHasZeroTotal) {
+TEST(EmptyCartInitialState) {
     Cart cart;
     ASSERT_DOUBLE_EQ(cart.getTotal(), 0.0);
-}
-
-TEST(EmptyCartHasZeroItemCount) {
-    Cart cart;
     ASSERT_INT_EQ(cart.getItemCount(), 0);
     ASSERT_BOOL_TRUE(cart.isEmpty());
 }
@@ -98,8 +94,7 @@ TEST(AddSameItemTwiceIncreasesQuantity) {
 int main() {
     std::printf("========== Running Cart Tests ==========\n\n");
 
-    RUN_TEST(EmptyCartHasZeroTotal);
-    RUN_TEST(EmptyCartHasZeroItemCount);
+    RUN_TEST(EmptyCartInitialState);
     RUN_TEST(AddSingleItemUpdatesTotal);
     RUN_TEST(AddMultipleItemsAccumulatesTotal);
     RUN_TEST(DiscountAppliedWhenTotalReachesOneHundred);

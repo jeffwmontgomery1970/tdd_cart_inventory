@@ -1,6 +1,4 @@
 #include "cart.hpp"
-#include <algorithm>
-#include <cmath>
 
 void Cart::addItem(const std::string& name, double price, int quantity) {
     int idx = findItem(name);
